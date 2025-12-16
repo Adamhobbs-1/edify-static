@@ -1,0 +1,158 @@
+/* Reset / base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #E5F4FF;           /* light text, like the logo glow text */
+  background: #00101D;      /* deep navy background */
+}
+
+/* Nav styles */
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: rgba(0, 8, 20, 0.96);  /* very dark bar over the bg */
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #2FD1FF;  /* electric cyan accent */
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #9BD5FF;          /* softer cyan for links */
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+.main-nav a:hover {
+  color: #2FD1FF;
+  border-color: #BBFF45;   /* little neon green edge on hover */
+}
+
+/* Hero section */
+.hero {
+  text-align: center;
+  padding: 96px 16px;
+  /* dark-to-teal with warm glow hint, like the E + sunburst */
+  background: linear-gradient(
+    135deg,
+    #00101D 0%,
+    #0F5E7B 45%,
+    #D59D10 100%
+  );
+  color: #ffffff;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 16px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Hero button */
+.hero-actions {
+  margin-top: 24px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  /* cyan → neon green gradient like the logo text */
+  background: linear-gradient(90deg, #2FD1FF, #BBFF45);
+  color: #00101D;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+}
+
+/* Courses page layout */
+.courses-page {
+  padding: 48px 16px 64px;
+}
+
+.courses-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.courses-hero h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 8px;
+}
+
+.courses-hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: #C0D4F0; /* slightly muted light text */
+}
+
+/* Course cards */
+.courses-grid {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .courses-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.course-card {
+  background: #021523;                      /* dark panel, slightly lighter than bg */
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid #0F5E7B;                /* teal edge */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+.course-card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #BBFF45;                            /* neon green title */
+}
+
+.course-card ul {
+  list-style: disc;
+  padding-left: 20px;
+  line-height: 1.6;
+  color: #E5F4FF;
+}
